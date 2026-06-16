@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Plus | Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Elite <span>Plus</span></h2>
+            </div>
+            <nav>
+                <ul id="menu-list">
+                    <li class="active" data-target="dashboard-admin"><a href="#"><i class="fas fa-th-large"></i>
+                            <span>Dashboard</span></a></li>
+                    <li data-target="users-admin"><a href="#"><i class="fas fa-users"></i> <span>Registered
+                                Users</span></a></li>
+                    <!-- <li data-target="mock-admin"><a href="#"><i class="fas fa-file-alt"></i> <span>Mock Test
+                                Results</span></a></li> -->
+                    <li data-target="gallery-admin"><a href="#"><i class="fas fa-images"></i>
+                            <span>Gallery</span></a></li>
+                    <li data-target="training-admin"><a href="#"><i class="fas fa-graduation-cap"></i>
+                            <span>Trainings</span></a></li>
+                    <li data-target="products-admin"><a href="#"><i class="fas fa-box-open"></i>
+                            <span>Products</span></a></li>
+                    <li class="logout"><a href="#"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section id="dashboard-admin" class="content-section">
+                <header>
+                    <h1>Dashboard</h1>
+                </header>
+                <div class="section-card">
+                    <h3>Welcome to Elite Plus Admin Panel</h3>
+                </div>
+            </section>
+
+            <section id="users-admin" class="content-section" style="display: none;">
+                <header>
+                    <h1>Registered Users</h1>
+                </header>
+                <div class="section-card" data-aos="fade-up">
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Reg. Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-table-body">
+                                <tr>
+                                    <td colspan="5" style="text-align:center;">Loading Users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- <section id="mock-admin" class="content-section" style="display: none;">
+                <header>
+                    <h1>Mock Test Results</h1>
+                </header>
+                <div class="section-card" data-aos="fade-up">
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>User Name</th>
+                                    <th>Test Name</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                        </table>
+                    </div>
+                </div>
+            </section> -->
+
+            <section id="gallery-admin" class="content-section" style="display: none;">
+                <header>
+                    <h1>Gallery Management</h1>
+                    <button class="btn-add" onclick="openModal()">
+                        <i class="fas fa-plus-circle"></i> Add New Image
+                    </button>
+                </header>
+                <div class="section-card" data-aos="fade-up">
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Preview</th>
+                                    <th>Course Title</th>
+                                    <th>Cert. Label</th>
+                                    <th>Filter Cat.</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gallery-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="training-admin" class="content-section" style="display: none;">
+                <header>
+                    <h1>Training Management</h1>
+                    <button class="btn-add" onclick="openTrainingModal()">
+                        <i class="fas fa-plus-circle"></i> Add New Training
+                    </button>
+                </header>
+                <div class="section-card" data-aos="fade-up">
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Thumbnail</th>
+                                    <th>Course Name</th>
+                                    <th>Duration</th>
+                                    <th>Instructor</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="training-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <div id="trainingModal" class="modal-overlay">
+                <div class="modal-content" style="max-width: 800px;"> <!-- Increased width for more fields -->
+                    <div class="modal-header">
+                        <h3 id="tModalTitle">Training Details</h3>
+                        <button onclick="closeTrainingModal()">&times;</button>
+                    </div>
+                    <form id="trainingForm">
+                        <input type="hidden" id="tId">
+                        <div class="modal-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+
+                            <!-- Left Column -->
+                            <div class="col-left">
+                                <div class="form-group">
+                                    <div class="file-upload" onclick="document.getElementById('tImageInput').click()">
+                                        <input type="file" id="tImageInput" accept="image/*" hidden
+                                            onchange="previewTImage(this)">
+                                        <p id="t-file-name">Upload Thumbnail</p>
+                                        <img id="tModalPreview" src=""
+                                            style="display:none; width:100%; height:120px; object-fit:cover; margin-top:10px; border-radius:8px;">
+                                    </div>
+                                </div>
+                                <div class="form-group"><label>Course Name</label><input type="text" id="tName"
+                                        required></div>
+                                <div class="form-group"><label>Subtitle</label><input type="text" id="tSubtitle"></div>
+                                <div class="form-group"><label>Badge (e.g. 1 Day)</label><input type="text" id="tBadge">
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="col-right">
+                                <div class="form-group"><label>Instructor</label><input type="text" id="tInstructor">
+                                </div>
+                                <div class="form-group"><label>Duration</label><input type="text" id="tDuration"
+                                        placeholder="e.g. 4-5 Hours" required></div>
+                                <div class="form-group"><label>Features (Separate with | )</label>
+                                    <textarea id="tFeatures" rows="3"
+                                        placeholder="Hands-on | Certification | AED Training"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Full Width Fields -->
+                        <div class="form-group"><label>Short Description</label><textarea id="tDesc"
+                                rows="2"></textarea></div>
+                        <div class="form-group"><label>Certificate Details (HTML allowed)</label><textarea id="tCert"
+                                rows="2"></textarea></div>
+                        <div class="form-group"><label>SEO Keywords</label><input type="text" id="tKeywords"></div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-cancel" onclick="closeTrainingModal()">Cancel</button>
+                            <button type="submit" class="btn-save">Save Training</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <section id="products-admin" class="content-section" style="display: none;">
+                <header>
+                    <h1>Product Management</h1>
+                    <button class="btn-add" onclick="openProductModal()">
+                        <i class="fas fa-plus-circle"></i> Add New Product
+                    </button>
+                </header>
+                <div class="section-card" data-aos="fade-up">
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product Name</th>
+                                    <th>Slug (URL)</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-body">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <div id="productModal" class="modal-overlay">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Product Details</h3>
+                        <button onclick="closeProductModal()">&times;</button>
+                    </div>
+                    <form id="productForm">
+                        <input type="hidden" id="pId">
+
+                        <div class="form-group">
+                            <div class="file-upload" onclick="document.getElementById('pImageInput').click()">
+                                <input type="file" id="pImageInput" accept="image/*" hidden>
+                                <p id="p-file-name">Upload Product Image</p>
+                                <img id="pModalPreview" src=""
+                                    style="display:none; width:100%; height:120px; object-fit:cover; margin-top:10px; border-radius:8px;">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="pName" required oninput="generateSlug(this.value)">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Slug (URL Link)</label>
+                            <input type="text" id="pSlug" required placeholder="auto-generated-link" readonly
+                                style="background-color: #f9f9f9; color: #666; cursor: not-allowed;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="pCategory">
+                                <option value="cpr-training-manikins">CPR Training Manikins</option>
+                                <option value="safety-stretchers">Safety Stretchers</option>
+                                <option value="safety-equipment">Safety Equipment</option>
+                                <option value="first-aid-books">First Aid Books</option>
+                                <option value="aeds">AEDs</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="pDescription" rows="4"
+                                style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ddd;" required
+                                placeholder="Enter product details..."></textarea>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-cancel" onclick="closeProductModal()">Cancel</button>
+                            <button type="submit" class="btn-save">Save Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+        </main>
+    </div>
+
+
+
+    <div id="galleryModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="gModalTitle">Gallery Image</h3>
+                <button type="button" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="galleryForm">
+                <div class="form-group">
+                    <div class="file-upload" onclick="document.getElementById('imageInput').click()"
+                        style="border: 2px dashed #ccc; padding: 20px; text-align: center; cursor: pointer; border-radius: 8px;">
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <p id="file-name">Click to upload image</p>
+                        <img id="modalPreview" src=""
+                            style="display:none; width:100%; height:120px; object-fit:cover; margin-top:10px; border-radius:8px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Course Title</label>
+                    <input type="text" id="imgTitle" required placeholder="e.g. Hands-on Training">
+                </div>
+
+                <div class="form-group">
+                    <label>Category Label (Display Tag)</label>
+                    <input type="text" id="imgCategoryLabel" required placeholder="e.g. Medical, DISH Approved">
+                </div>
+
+                <div class="form-group">
+                    <label>Filter Category (Website Filter)</label>
+                    <select id="imgCategory" required
+                        style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                        <option value="medical">medical</option>
+                        <option value="safety">safety</option>
+                        <option value="corporate">corporate</option>
+                        <option value="dish">dish</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
